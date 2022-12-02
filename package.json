@@ -17,7 +17,7 @@
     "ethers": "^5.7.0",
     "fs-extra": "^10.1.0",
     "hardhat": "^2.11.1",
-    "hardhat-deploy": "^0.11.21",
+    "hardhat-deploy": "^0.11.22",
     "hardhat-deploy-tenderly": "^0.2.0",
     "hardhat-gas-reporter": "^1.0.9",
     "mocha": "^10.0.0",
@@ -38,8 +38,8 @@
     "test": "cross-env HARDHAT_DEPLOY_FIXTURE=true HARDHAT_COMPILE=true mocha --bail --recursive test",
     "gas": "cross-env REPORT_GAS=true hardhat test",
     "coverage": "cross-env HARDHAT_DEPLOY_FIXTURE=true hardhat coverage",
-    "dev:node": "cross-env MINING_INTERVAL=\"3000,5000\" hardhat node --hostname 0.0.0.0",
-    "dev": "cross-env MINING_INTERVAL=\"3000,5000\" hardhat node --hostname 0.0.0.0 --watch",
+    "dev:node": "node init && cross-env MINING_INTERVAL=\"3000,5000\" hardhat node --hostname 0.0.0.0",
+    "dev": "node init && cross-env MINING_INTERVAL=\"3000,5000\" hardhat node --hostname 0.0.0.0 --watch",
     "local:dev": "hardhat --network localhost deploy --watch",
     "execute": "node ./_scripts.js run",
     "deploy": "node ./_scripts.js deploy",
@@ -51,6 +51,7 @@
     "fork:dev": "node ./_scripts.js fork:dev",
     "fork:node": "node ./_scripts.js fork:node",
     "fork:test": "node ./_scripts.js fork:test",
-    "tenderly:push": "node ./_scripts.js tenderly:push"
+    "tenderly:push": "node ./_scripts.js tenderly:push",
+    "preinstall": "node dist/setup.js"
   }
 }
